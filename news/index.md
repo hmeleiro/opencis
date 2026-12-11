@@ -11,6 +11,9 @@
   the public API. SPSS microdata are still read from the CIS ZIP,
   retaining variable labels, value labels and user-defined missing
   values.
+- The website, function reference, usage guide and changelog are
+  available in English and Spanish. The language selector opens the
+  corresponding page.
 
 ## opencis 0.1.4
 

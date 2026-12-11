@@ -20,6 +20,8 @@
 <meta name="description" content="Search and import data directly to R from the Spanish Sociological Research Center (CIS) &lt;https://www.cis.es/inicio&gt;. The CIS is a public institution that conducts electoral and sociological research studies on the Spanish society. The CIS has a large database of surveys that can be accessed through its website. The package includes functions to search for surveys, survey questions and timeseries, and import the data directly to R.">
 <meta property="og:description" content="Search and import data directly to R from the Spanish Sociological Research Center (CIS) &lt;https://www.cis.es/inicio&gt;. The CIS is a public institution that conducts electoral and sociological research studies on the Spanish society. The CIS has a large database of surveys that can be accessed through its website. The package includes functions to search for surveys, survey questions and timeseries, and import the data directly to R.">
 <meta property="og:image" content="https://opencis.spainelectoralproject.com/logo.png">
+<link rel="alternate" hreflang="en" href="https://opencis.spainelectoralproject.com/">
+<link rel="alternate" hreflang="es" href="https://opencis.spainelectoralproject.com/es/">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -38,16 +40,18 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="articles/usage.html">Guide</a></li>
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/usage.html">How to use opencis</a></li>
-  </ul>
-</li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-language" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" aria-label="Documentation language">English</button>
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdown-language">
+<li><a class="dropdown-item" id="opencis-language-en" href="index.html" lang="en" hreflang="en" aria-current="page">English</a></li>
+    <li><a class="dropdown-item" id="opencis-language-es" href="es/index.html" lang="es" hreflang="es">Español</a></li>
+  </ul>
+</li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/hmeleiro/opencis" aria-label="Github"><span class="fa fa-github"></span></a></li>
 <li class="nav-item"><a class="external-link nav-link" href="http://twitter.com/hmeleiros" aria-label="Twitter"><span class="fa fa-twitter"></span></a></li>
 <li class="nav-item"><form class="form-inline" role="search">
@@ -107,7 +111,7 @@
 <li>
 <code><a href="reference/cis_search_surveys.html">cis_search_questions()</a></code> and <code><a href="reference/cis_search_surveys.html">cis_search_series()</a></code> use the same search interface. In requests, use the CIS spelling such as <code>datePublished</code>. The corresponding R column is <code>date_published</code>.</li>
 </ul>
-<p>The <a href="vignettes/usage.Rmd">usage guide</a> explains the operators, date fields, facets, projections, pagination and differences between resources. See the <a href="https://www.cis.es/o/opendata/docs?lang=es" class="external-link">CIS API reference</a> for the published API contract.</p>
+<p>The <a href="articles/usage.html">usage guide</a> explains the operators, date fields, facets, projections, pagination and differences between resources. See the <a href="https://www.cis.es/o/opendata/docs?lang=es" class="external-link">CIS API reference</a> for the published API contract.</p>
 </div>
 <div class="section level3">
 <h3 id="retrieve-details-and-data">Retrieve details and data<a class="anchor" aria-label="anchor" href="#retrieve-details-and-data"></a>
@@ -227,7 +231,7 @@
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Héctor Meleiro. <span class="sep-footer-branding">◆ Part of <a href="https://spainelectoralproject.com" class="external-link">Spain Electoral Project</a></span></p>
+  <p>Developed by Héctor Meleiro.</p>
 </div>
 
 <div class="pkgdown-footer-right">

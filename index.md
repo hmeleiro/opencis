@@ -58,7 +58,7 @@ studies$aggregations
   as `datePublished`. The corresponding R column is `date_published`.
 
 The [usage
-guide](https://opencis.spainelectoralproject.com/vignettes/usage.Rmd)
+guide](https://opencis.spainelectoralproject.com/articles/usage.md)
 explains the operators, date fields, facets, projections, pagination and
 differences between resources. See the [CIS API
 reference](https://www.cis.es/o/opendata/docs?lang=es) for the published

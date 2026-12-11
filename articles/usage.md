@@ -17,6 +17,9 @@ package:
 remotes::install_github("hmeleiro/opencis")
 ```
 
+In R, use `vignette("usage-es", package = "opencis")` for the Spanish
+guide.
+
 ## Usage
 
 ### Search the public CIS API
