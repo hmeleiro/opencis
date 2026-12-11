@@ -1,0 +1,52 @@
+lang: es
+navbar:
+  components:
+    guide:
+      text: Guía
+      href: articles/usage.html
+    reference:
+      text: Referencia
+      href: reference/index.html
+    news:
+      text: Novedades
+      href: news/index.html
+    language:
+      text: Español
+      aria-label: Idioma de la documentación
+home:
+  links:
+    - text: Notificar un problema
+      href: https://github.com/hmeleiro/opencis/issues
+footer:
+  components:
+    license: >
+      Con licencia <a href="https://www.gnu.org/licenses/gpl-3.0" target="_blank" rel="noopener">GPL-3</a>.
+reference:
+- title: API pública del CIS
+  contents:
+  - cis_search_surveys
+  - cis_get_survey
+  - cis_list_taxonomies
+  - cis_get_survey_metadata
+  - cis_get_series_data
+
+- title: Importación de datos
+  desc: Funciones para importar en R los datos de estudios del CIS.
+  contents:
+  - read_cis
+  - download_study
+  - get_data_dictionary
+  - browse_pdf
+
+- title: Interfaz de compatibilidad
+  desc: Funciones que conservan las firmas y los formatos de salida de los scripts existentes.
+  contents:
+  - search_cis
+  - search_all_cis
+  - get_metadata
+
+- title: Utilidades
+  desc: Funciones para gestionar la caché.
+  contents:
+  - cache_info
+  - clear_cache

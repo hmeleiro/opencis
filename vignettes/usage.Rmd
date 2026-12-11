@@ -1,5 +1,6 @@
 ---
 title: "How to use opencis"
+lang: en
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{How to use opencis}
@@ -28,6 +29,8 @@ You can install the development version from GitHub using the `remotes` package:
 ```{r, eval=FALSE}
 remotes::install_github("hmeleiro/opencis")
 ```
+
+In R, use `vignette("usage-es", package = "opencis")` for the Spanish guide.
 
 ## Usage
 

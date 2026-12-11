@@ -42,8 +42,9 @@ jobs:
           needs: website
 
       - name: Build site
-        run: pkgdown::build_site_github_pages(new_process = FALSE, install = FALSE)
-        shell: Rscript {0}
+        run: |
+          sudo locale-gen en_US.UTF-8 es_ES.UTF-8
+          Rscript pkgdown/build-bilingual.R
 
       - name: Deploy to GitHub Pages
         if: github.event_name != 'pull_request'

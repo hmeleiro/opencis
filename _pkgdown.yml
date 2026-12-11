@@ -5,9 +5,23 @@ template:
 lang: en
 navbar:
   structure:
-    left:  [intro, reference, articles, news]
-    right: [github, twitter, search]
+    left:  [guide, reference, news]
+    right: [language, github, twitter, search]
   components:
+    guide:
+      text: Guide
+      href: articles/usage.html
+    language:
+      id: language
+      text: English
+      aria-label: Documentation language
+      menu:
+      - text: English
+        id: opencis-language-en
+        href: "#language-en"
+      - text: Español
+        id: opencis-language-es
+        href: "#language-es"
     github:
       icon: fa-github
       href: https://github.com/hmeleiro/opencis
@@ -31,7 +45,7 @@ home:
 
 footer:
   structure:
-    left: [developed_by, sep_branding]
+    left: [developed_by]
     right: [license, built_with]
   components:
     license: >

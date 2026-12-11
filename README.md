@@ -1,5 +1,7 @@
 # opencis <img src="man/figures/logo.png" align="right" height="139" alt="" />
 
+[Leer en español](README.es.md)
+
 <!-- badges: start -->
 [![CRAN version](https://www.r-pkg.org/badges/version/opencis)](https://CRAN.R-project.org/package=opencis)
 [![R-CMD-check](https://github.com/hmeleiro/opencis/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/hmeleiro/opencis/actions/workflows/R-CMD-check.yaml)
