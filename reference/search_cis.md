@@ -1,6 +1,12 @@
-# Search for CIS studies.
+# Search the CIS catalogue with the compatibility interface
 
-Searches for CIS studies using the CIS search engine.
+Searches for studies, questions or series in the CIS catalogue. Ordinary
+study queries use the public API and return up to 100 results per page.
+For new scripts, use
+[`cis_search_surveys()`](https://opencis.spainelectoralproject.com/reference/cis_search_surveys.md),
+[`cis_search_questions()`](https://opencis.spainelectoralproject.com/reference/cis_search_surveys.md)
+or
+[`cis_search_series()`](https://opencis.spainelectoralproject.com/reference/cis_search_surveys.md).
 
 ## Usage
 
@@ -69,8 +75,19 @@ excluded title terms.
 
 Advanced queries are interpreted by the CIS server. Invalid syntax may
 return no results, and relevance ordering can differ from a simple
-search. Catalog fields and examples are documented at
-<https://www.cis.es/es/estudios/catalogo>.
+search. For ordinary study queries, `from` and `to` are inclusive study
+dates. `publishDate-` and `publishDate+` order by catalogue publication
+date. Advanced catalogue queries, question and series searches, and
+requests with nonstandard sort values use the HTML catalogue. The old
+question parser expects the date and URL from the website's result card.
+The public API's question record has no corresponding date or URL
+column. Catalog fields and examples are documented at
+<https://www.cis.es/es/estudios/catalogo>. For the public API's search
+fields, filters and facet counts, see
+[`cis_search_surveys()`](https://opencis.spainelectoralproject.com/reference/cis_search_surveys.md),
+[`cis_search_questions()`](https://opencis.spainelectoralproject.com/reference/cis_search_surveys.md)
+and
+[`cis_search_series()`](https://opencis.spainelectoralproject.com/reference/cis_search_surveys.md).
 
 ## Examples
 

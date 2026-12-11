@@ -5,7 +5,7 @@ Retrieves the URL of a specific CIS study using its study ID.
 ## Usage
 
 ``` r
-get_study_url(study_code)
+get_study_url(study_code, detail = cis_study_detail(study_code))
 ```
 
 ## Arguments
@@ -13,6 +13,10 @@ get_study_url(study_code)
 - study_code:
 
   A string with the study ID.
+
+- detail:
+
+  Study detail already retrieved from the public API, when available.
 
 ## Value
 

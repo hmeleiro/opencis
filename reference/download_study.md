@@ -2,7 +2,8 @@
 
 Downloads the data ZIP file for a CIS study to a specified directory,
 instead of a temporary folder. Useful for projects that need to keep the
-raw data files.
+raw data files. Uses the catalogue API to locate the study and downloads
+the ZIP directly from the public CIS website.
 
 ## Usage
 

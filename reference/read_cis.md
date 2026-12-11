@@ -1,6 +1,8 @@
 # Import a CIS study
 
-Download and import the data of a CIS study.
+Locate a study through the public CIS API, download its public microdata
+ZIP, and import the SPSS file with its labels and user-defined missing
+values.
 
 ## Usage
 

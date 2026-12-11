@@ -26,7 +26,8 @@ Called for its side effect of opening the PDF in the browser. Returns
 
 ## Details
 
-CIS study ZIP files typically contain two PDF documents:
+Uses the public API's PDF link when available. CIS study ZIP files
+typically contain two PDF documents:
 
 - The **questionnaire** (cuestionario): use `wanted_file = "cues"`.
 

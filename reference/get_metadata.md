@@ -1,7 +1,15 @@
 # Get metadata of a CIS study
 
-Retrieves the technical metadata of a CIS study from its detail page,
-including study dates, type, country, author, and thematic indices.
+Retrieves the technical metadata of a CIS study, including study dates,
+type, country, author, and thematic indices. Uses the public API where
+the catalogue fields reproduce this output. Otherwise reads the study's
+HTML page, for example to preserve the site's formatting for publication
+references. Use
+[`cis_get_survey()`](https://opencis.spainelectoralproject.com/reference/cis_get_survey.md)
+for catalogue fields and
+[`cis_get_survey_metadata()`](https://opencis.spainelectoralproject.com/reference/cis_get_survey_metadata.md)
+for structured questionnaires, variables and samples from the linked
+data service.
 
 ## Usage
 

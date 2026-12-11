@@ -1,9 +1,13 @@
-# Search all CIS results with automatic pagination
+# Paginate the CIS catalogue with the compatibility interface
 
 Calls
 [`search_cis`](https://opencis.spainelectoralproject.com/reference/search_cis.md)
 repeatedly, incrementing the page index until no more results are
-returned, and returns all results in a single tibble.
+returned, and returns all results in a single tibble. Each page uses the
+same source as
+[`search_cis()`](https://opencis.spainelectoralproject.com/reference/search_cis.md).
+For new scripts use `all_pages = TRUE` with the [public API search
+functions](https://opencis.spainelectoralproject.com/reference/cis_search_surveys.md).
 
 ## Usage
 
@@ -67,16 +71,15 @@ and a `next_page` attribute for resuming.
 
 ## Details
 
-Network GET requests are spaced by at least one second per origin within
-the R session. Configure this with
-`options(opencis.request_interval = 2)` (seconds). HTTP 429 responses
-are retried up to five times, respecting `Retry-After` or using
-exponential backoff with jitter (up to 60 seconds). Set
-`options(opencis.max_retries = 8)` to change the retry limit; zero
-disables retries. Cached responses do not wait or use the network.
-Resuming retrieves only the remaining pages; combine them with the saved
-rows. Page positions may change if the remote catalog changes between
-calls.
+Network requests are spaced by at least one second per origin within the
+R session. Configure this with `options(opencis.request_interval = 2)`
+(seconds). HTTP 429 responses are retried up to five times, respecting
+`Retry-After` or using exponential backoff with jitter (up to 60
+seconds). Set `options(opencis.max_retries = 8)` to change the retry
+limit; zero disables retries. Cached responses do not wait or use the
+network. Resuming retrieves only the remaining pages; combine them with
+the saved rows. Page positions may change if the remote catalog changes
+between calls.
 
 Advanced Lucene queries supported by
 [`search_cis()`](https://opencis.spainelectoralproject.com/reference/search_cis.md)
