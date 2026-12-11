@@ -2,7 +2,7 @@
 % Please edit documentation in R/search.R
 \name{search_cis}
 \alias{search_cis}
-\title{Search for CIS studies.}
+\title{Search the CIS catalogue with the compatibility interface}
 \usage{
 search_cis(
   start = 1,
@@ -36,7 +36,10 @@ Default is "relevance".}
 A data.frame with the search results.
 }
 \description{
-Searches for CIS studies using the CIS search engine.
+Searches for studies, questions or series in the CIS catalogue. Ordinary
+study queries use the public API and return up to 100 results per page.
+For new scripts, use \code{\link[=cis_search_surveys]{cis_search_surveys()}}, \code{\link[=cis_search_questions]{cis_search_questions()}} or
+\code{\link[=cis_search_series]{cis_search_series()}}.
 }
 \details{
 The CIS catalog supports advanced Lucene queries when \code{q} starts with \code{*}.
@@ -48,8 +51,16 @@ title terms.
 
 Advanced queries are interpreted by the CIS server. Invalid syntax may
 return no results, and relevance ordering can differ from a simple search.
+For ordinary study queries, \code{from} and \code{to} are inclusive study dates.
+\verb{publishDate-} and \verb{publishDate+} order by catalogue publication date.
+Advanced catalogue queries, question and series searches, and requests
+with nonstandard sort values use the HTML catalogue. The old question
+parser expects the date and URL from the website's result card. The
+public API's question record has no corresponding date or URL column.
 Catalog fields and examples are documented at
 \url{https://www.cis.es/es/estudios/catalogo}.
+For the public API's search fields, filters and facet counts, see
+\code{\link[=cis_search_surveys]{cis_search_surveys()}}, \code{\link[=cis_search_questions]{cis_search_questions()}} and \code{\link[=cis_search_series]{cis_search_series()}}.
 }
 \examples{
 if (interactive()) {

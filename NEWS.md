@@ -1,3 +1,14 @@
+# opencis (development version)
+
+* Added tidy clients for all eight public CIS catalogue API operations, including
+  field projections, nested relations, automatic pagination, taxonomy trees and
+  facet counts.
+* Added structured study metadata and long-form observations for single-variable
+  series from the data URLs published by the catalogue.
+* Ordinary study searches, study lookups and document discovery now use the public
+  API. SPSS microdata are still read from the CIS ZIP, retaining variable labels,
+  value labels and user-defined missing values.
+
 # opencis 0.1.4
 
 ## Improvements

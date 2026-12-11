@@ -41,11 +41,15 @@ cis_retry_after <- function(resp, now = Sys.time()) {
 }
 
 cis_get_with_retry <- function(url, session, ...) {
+  cis_request_with_retry(url, function() cis_perform_get(url, session, ...))
+}
+
+cis_request_with_retry <- function(url, request) {
   retries <- floor(cis_http_option("opencis.max_retries", 5))
   attempt <- 0
   repeat {
     cis_throttle(url)
-    resp <- cis_perform_get(url, session, ...)
+    resp <- request()
     if (httr::status_code(resp) != 429 || attempt >= retries) return(resp)
     delay <- cis_retry_after(resp)
     if (is.null(delay)) {

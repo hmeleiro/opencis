@@ -21,7 +21,8 @@ Returns \code{NULL} invisibly.
 Opens a PDF document from a CIS study in the default browser.
 }
 \details{
-CIS study ZIP files typically contain two PDF documents:
+Uses the public API's PDF link when available. CIS study ZIP files
+typically contain two PDF documents:
 \itemize{
 \item The \strong{questionnaire} (cuestionario): use \code{wanted_file = "cues"}.
 \item The \strong{technical sheet} (ficha técnica): use \code{wanted_file = "ft"}.

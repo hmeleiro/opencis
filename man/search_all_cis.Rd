@@ -2,7 +2,7 @@
 % Please edit documentation in R/search.R
 \name{search_all_cis}
 \alias{search_all_cis}
-\title{Search all CIS results with automatic pagination}
+\title{Paginate the CIS catalogue with the compatibility interface}
 \usage{
 search_all_cis(
   q = "",
@@ -45,9 +45,11 @@ On HTTP failure, warns and returns the collected rows with
 \description{
 Calls \code{\link{search_cis}} repeatedly, incrementing the page index until
 no more results are returned, and returns all results in a single tibble.
+Each page uses the same source as \code{\link[=search_cis]{search_cis()}}. For new scripts use
+\code{all_pages = TRUE} with the \link[=cis_search_surveys]{public API search functions}.
 }
 \details{
-Network GET requests are spaced by at least one second per origin
+Network requests are spaced by at least one second per origin
 within the R session. Configure this with \code{options(opencis.request_interval = 2)}
 (seconds). HTTP 429 responses are retried up to five times, respecting
 \code{Retry-After} or using exponential backoff with jitter (up to 60 seconds).

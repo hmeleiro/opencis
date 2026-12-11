@@ -151,7 +151,7 @@ cis_build_cached_response <- function(entry, request_args) {
       content = response_content,
       date = entry$stored_at,
       times = c(total = 0),
-      request = list(method = "GET", url = entry$request_url),
+      request = list(method = entry$method, url = entry$request_url),
       handle = NULL
     ),
     class = "response"
@@ -160,13 +160,13 @@ cis_build_cached_response <- function(entry, request_args) {
   response
 }
 
-cis_cache_get_response <- function(url, request_args = list()) {
+cis_cache_get_response <- function(url, request_args = list(), key = url) {
   backend <- cis_cache_backend()
   if (is.null(backend)) {
     return(NULL)
   }
 
-  key <- cis_cache_key(url)
+  key <- cis_cache_key(key)
   entry <- tryCatch(backend$get(key), error = function(e) cachem::key_missing())
   if (cachem::is.key_missing(entry)) {
     return(NULL)
@@ -182,6 +182,7 @@ cis_cache_get_response <- function(url, request_args = list()) {
     return(NULL)
   }
 
+  if (is.null(entry$method)) entry$method <- "GET"
   tryCatch(
     cis_build_cached_response(entry, request_args),
     error = function(e) {
@@ -194,7 +195,7 @@ cis_cache_get_response <- function(url, request_args = list()) {
   )
 }
 
-cis_cache_set_response <- function(url, resp) {
+cis_cache_set_response <- function(url, resp, key = url, method = "GET") {
   backend <- cis_cache_backend()
   if (is.null(backend)) {
     return(invisible(FALSE))
@@ -224,6 +225,7 @@ cis_cache_set_response <- function(url, resp) {
 
   entry <- list(
     schema = 1L,
+    method = method,
     request_url = url,
     response_url = resp$url,
     status_code = status,
@@ -234,7 +236,7 @@ cis_cache_set_response <- function(url, resp) {
 
   stored <- tryCatch(
     {
-      backend$set(cis_cache_key(url), entry)
+      backend$set(cis_cache_key(key), entry)
       TRUE
     },
     error = function(e) {

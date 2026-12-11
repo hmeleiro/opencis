@@ -4,13 +4,15 @@
 \alias{download_file}
 \title{Download and read a CIS study from a given URL}
 \usage{
-download_file(url, destfile = tempfile(fileext = ".zip"))
+download_file(url, destfile = tempfile(fileext = ".zip"), study_code = NULL)
 }
 \arguments{
 \item{url}{A string with the URL of the CIS study page.}
 
 \item{destfile}{A string with the path where the ZIP file will be saved.
 Defaults to a temporary file.}
+
+\item{study_code}{Optional public study code used to identify its archive.}
 }
 \description{
 Download and read a CIS study from a given URL

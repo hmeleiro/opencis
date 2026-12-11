@@ -38,24 +38,28 @@ footer:
       Licensed under <a href="https://www.gnu.org/licenses/gpl-3.0" target="_blank" rel="noopener">GPL-3</a>.
 
 reference:
+- title: Public CIS API
+  contents:
+  - cis_search_surveys
+  - cis_get_survey
+  - cis_list_taxonomies
+  - cis_get_survey_metadata
+  - cis_get_series_data
+
 - title: Import data
   desc:  Functions to import CIS study data into R.
   contents:
   - read_cis
   - download_study
   - get_data_dictionary
+  - browse_pdf
 
-- title: Search
-  desc:  Functions to search for studies, questions and timeseries in the CIS catalog.
+- title: Compatibility interface
+  desc: Functions that retain the signatures and output layouts used in existing scripts.
   contents:
   - search_cis
   - search_all_cis
-
-- title: Study details
-  desc:  Functions to retrieve metadata and documents for a specific study.
-  contents:
   - get_metadata
-  - browse_pdf
 
 - title: Utilities
   desc:  Helper functions for cache management.

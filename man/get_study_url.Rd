@@ -4,10 +4,12 @@
 \alias{get_study_url}
 \title{Get the URL of a CIS study}
 \usage{
-get_study_url(study_code)
+get_study_url(study_code, detail = cis_study_detail(study_code))
 }
 \arguments{
 \item{study_code}{A string with the study ID.}
+
+\item{detail}{Study detail already retrieved from the public API, when available.}
 }
 \value{
 A string with the URL of the study, or NULL if not found.

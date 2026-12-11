@@ -128,8 +128,8 @@ test_that("failed single-page searches are not memoised", {
     parse_study = function(...) tibble::tibble(study = "1234"),
     .package = "opencis"
   )
-  expect_null(search_cis(q = "retry"))
-  expect_equal(search_cis(q = "retry")$study, "1234")
+  expect_null(search_cis(q = "*retry"))
+  expect_equal(search_cis(q = "*retry")$study, "1234")
   expect_equal(calls, 2L)
 })
 

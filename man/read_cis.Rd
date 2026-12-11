@@ -13,7 +13,8 @@ read_cis(study_code)
 A data.frame with the study data.
 }
 \description{
-Download and import the data of a CIS study.
+Locate a study through the public CIS API, download its public microdata ZIP,
+and import the SPSS file with its labels and user-defined missing values.
 }
 \examples{
 if (interactive()) {

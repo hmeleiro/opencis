@@ -1,6 +1,9 @@
-#' Search for CIS studies.
+#' Search the CIS catalogue with the compatibility interface
 #'
-#' Searches for CIS studies using the CIS search engine.
+#' Searches for studies, questions or series in the CIS catalogue. Ordinary
+#' study queries use the public API and return up to 100 results per page.
+#' For new scripts, use [cis_search_surveys()], [cis_search_questions()] or
+#' [cis_search_series()].
 #'
 #' @param start Integer. The starting page for the search results. Default is 1, iterate to get more results.
 #' @param q A single character string containing a simple search or an advanced
@@ -25,8 +28,16 @@
 #'
 #' Advanced queries are interpreted by the CIS server. Invalid syntax may
 #' return no results, and relevance ordering can differ from a simple search.
+#' For ordinary study queries, `from` and `to` are inclusive study dates.
+#' `publishDate-` and `publishDate+` order by catalogue publication date.
+#' Advanced catalogue queries, question and series searches, and requests
+#' with nonstandard sort values use the HTML catalogue. The old question
+#' parser expects the date and URL from the website's result card. The
+#' public API's question record has no corresponding date or URL column.
 #' Catalog fields and examples are documented at
 #' <https://www.cis.es/es/estudios/catalogo>.
+#' For the public API's search fields, filters and facet counts, see
+#' [cis_search_surveys()], [cis_search_questions()] and [cis_search_series()].
 #'
 #' @export
 #'
@@ -40,6 +51,14 @@ search_cis <- function(
   catalogo = "estudio",
   ...
 ) {
+  api_sorts <- c(`publishDate-` = "datePublished:desc", `publishDate+` = "datePublished:asc")
+  if (identical(catalogo, "estudio") && is.character(q) && length(q) == 1L &&
+      !is.na(q) && !startsWith(q, "*") && length(sort) == 1L &&
+      sort %in% c("relevance", names(api_sorts))) {
+    api_sort <- if (sort == "relevance") NULL else unname(api_sorts[sort])
+    return(cis_search_study_compat(start, q, from, to, api_sort))
+  }
+
   args <- as.list(environment(), all = TRUE)
   url <- do.call(cis_catalog_url_date, args)
 
@@ -67,6 +86,34 @@ search_cis <- function(
 }
 
 # Successful HTTP responses are cached by cis_get(). Do not memoise NULL failures.
+
+cis_search_study_compat <- function(start, q, from, to, sort) {
+  filters <- character()
+  if (!is.null(from)) {
+    filters <- sprintf("dateBdeCreated ge %s", format(as.Date(from), "%Y-%m-%d"))
+  }
+  if (!is.null(to)) {
+    filters <- c(filters, sprintf("dateBdeCreated lt %s", format(as.Date(to) + 1, "%Y-%m-%d")))
+  }
+  result <- tryCatch(
+    cis_search_surveys(
+      search = if (nzchar(q)) q,
+      filter = if (length(filters)) paste(filters, collapse = " and "),
+      sort = sort, page = start, page_size = 100L,
+      fields = c("code", "title", "dateBdeCreated", "surveyURL")
+    ),
+    opencis_api_error = function(e) {
+      warning(conditionMessage(e), call. = FALSE)
+      NULL
+    }
+  )
+  if (is.null(result)) return(NULL)
+  data <- result$results
+  out <- tibble(study = data$code, date = as.Date(data$date_bde_created, tz = "UTC"),
+                title = data$title, url = data$survey_url)
+  attr(out, "last_page") <- result$pagination$last_page
+  out
+}
 
 #' Parse CIS study search results
 #'
@@ -211,12 +258,17 @@ parse_question <- function(resp) {
 #' Retrieves the URL of a specific CIS study using its study ID.
 #'
 #' @param study_code A string with the study ID.
+#' @param detail Study detail already retrieved from the public API, when available.
 #'
 #' @return A string with the URL of the study, or NULL if not found.
 #'
 #' @keywords internal
-get_study_url <- function(study_code) {
-  studies <- search_cis(q = study_code)
+get_study_url <- function(study_code, detail = cis_study_detail(study_code)) {
+  url <- detail$survey_url
+  if (length(url) == 1L && !is.na(url) && nzchar(url)) return(url)
+  url <- cis_catalog_url_date(q = study_code)
+  resp <- cis_get(url, context = "searching CIS catalogue")
+  studies <- if (!is.null(resp)) parse_study(resp)
 
   if (is.null(studies)) {
     message("Could not retrieve study index.")
@@ -320,10 +372,12 @@ cis_catalog_url_date <- function(
 }
 
 
-#' Search all CIS results with automatic pagination
+#' Paginate the CIS catalogue with the compatibility interface
 #'
 #' Calls \code{\link{search_cis}} repeatedly, incrementing the page index until
 #' no more results are returned, and returns all results in a single tibble.
+#' Each page uses the same source as [search_cis()]. For new scripts use
+#' `all_pages = TRUE` with the [public API search functions][cis_search_surveys].
 #'
 #' @param q A single character string containing a simple search or an advanced
 #'   Lucene query. Advanced queries must start with `*`; pass them as plain text
@@ -344,7 +398,7 @@ cis_catalog_url_date <- function(
 #' @return A tibble with search results and a logical \code{complete} attribute.
 #'   On HTTP failure, warns and returns the collected rows with
 #'   \code{complete = FALSE} and a \code{next_page} attribute for resuming.
-#' @details Network GET requests are spaced by at least one second per origin
+#' @details Network requests are spaced by at least one second per origin
 #'   within the R session. Configure this with \code{options(opencis.request_interval = 2)}
 #'   (seconds). HTTP 429 responses are retried up to five times, respecting
 #'   \code{Retry-After} or using exponential backoff with jitter (up to 60 seconds).
@@ -398,10 +452,13 @@ search_all_cis <- function(
     if (nrow(results) == 0) break
 
     all_results[[length(all_results) + 1L]] <- results
+    last_page <- attr(results, "last_page", exact = TRUE)
+    if (!is.null(last_page) && page >= last_page) break
     page <- page + 1
   }
 
   out <- if (length(all_results) == 0) tibble() else list_rbind(all_results)
+  attr(out, "last_page") <- NULL
   attr(out, "complete") <- complete
   if (!complete) attr(out, "next_page") <- page
   out
@@ -410,8 +467,13 @@ search_all_cis <- function(
 
 #' Get metadata of a CIS study
 #'
-#' Retrieves the technical metadata of a CIS study from its detail page,
+#' Retrieves the technical metadata of a CIS study,
 #' including study dates, type, country, author, and thematic indices.
+#' Uses the public API where the catalogue fields reproduce this output.
+#' Otherwise reads the study's HTML page, for example to preserve the site's
+#' formatting for publication references. Use [cis_get_survey()] for catalogue
+#' fields and [cis_get_survey_metadata()] for structured questionnaires,
+#' variables and samples from the linked data service.
 #'
 #' @param study_code A string with the study code.
 #'
@@ -421,14 +483,47 @@ search_all_cis <- function(
 #'
 #' @example R/examples/get_metadata.R
 get_metadata <- function(study_code) {
-  url <- get_study_url(study_code)
-  if (is.null(url)) {
-    stop("Study '", study_code, "' not found.")
-  }
+  detail <- cis_study_detail(study_code)
+  metadata <- cis_metadata_from_api(detail)
+  if (!is.null(metadata)) return(metadata)
 
+  url <- get_study_url(study_code, detail)
+  if (is.null(url)) {
+    stop("Could not locate the public page for CIS study '", study_code, "'.", call. = FALSE)
+  }
+  url <- sub("^https://www\\.cis\\.es/estudios/", "https://www.cis.es/es/estudios/", url)
   resp <- cis_get(url, required = TRUE, context = "retrieving study metadata")
   html <- content(resp, "parsed")
+  cis_metadata_from_html(html)
+}
 
+cis_metadata_from_api <- function(detail) {
+  if (is.null(detail)) return(NULL)
+  dates <- c(as.Date(detail$date_bde_created, tz = "UTC"), detail$date_preview,
+             detail$date_published)
+  study_fields <- c(detail$code, detail$methodology, detail$country)
+  authors <- detail$authors[[1L]]
+  orders <- detail$orders[[1L]]
+  collections <- detail$collections[[1L]]
+  subjects <- detail$subject_indexes[[1L]]
+  # In the HTML, publication references and empty fields have their own formatting.
+  if (anyNA(dates) || anyNA(study_fields) || any(!nzchar(study_fields)) ||
+      length(authors) != 1L || length(orders) != 1L || !length(collections) ||
+      !length(subjects) || length(detail$publications[[1L]]) ||
+      anyNA(c(authors, orders, collections, subjects)) ||
+      any(grepl("sin colecci", collections, ignore.case = TRUE))) {
+    return(NULL)
+  }
+  tibble(
+    field = c("Fecha de estudio", "Fecha de avance", "Fecha de publicaci\u00f3n",
+              "C\u00f3digo", "Tipo de estudio", "Pa\u00eds", "Autor", "Encargo",
+              "Colecciones", "\u00cdndices tem\u00e1ticos", "Publicaci\u00f3n"),
+    value = c(format(dates, "%d/%m/%Y"), study_fields, authors, orders,
+              sprintf("Ver (%s)", length(collections)), paste(subjects, collapse = "; "), "-")
+  )
+}
+
+cis_metadata_from_html <- function(html) {
   # --- Date fields (.jdt-study-dates__item) ---
   date_labels <- trimws(html_text(html_elements(html, ".jdt-study-dates__label")))
   date_values <- trimws(html_text(html_elements(html, ".jdt-study-dates__date")))

@@ -13,8 +13,13 @@ get_metadata(study_code)
 A tibble with two columns: \code{field} and \code{value}.
 }
 \description{
-Retrieves the technical metadata of a CIS study from its detail page,
+Retrieves the technical metadata of a CIS study,
 including study dates, type, country, author, and thematic indices.
+Uses the public API where the catalogue fields reproduce this output.
+Otherwise reads the study's HTML page, for example to preserve the site's
+formatting for publication references. Use \code{\link[=cis_get_survey]{cis_get_survey()}} for catalogue
+fields and \code{\link[=cis_get_survey_metadata]{cis_get_survey_metadata()}} for structured questionnaires,
+variables and samples from the linked data service.
 }
 \examples{
 if (interactive()) {
